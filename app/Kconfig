@@ -596,6 +596,20 @@ config SEGGER_RTT_BUFFER_SIZE_UP
 
 endif # ZMK_RTT_LOGGING
 
+config ZMK_EVENT_CSV_LOG
+    bool "Log key events as CSV for hold-tap timing analysis"
+    select LOG
+    help
+      Emit one CSV line per position_state_changed and keycode_state_changed
+      event, prefixed with the "EVLOG," sentinel and carrying each event's
+      real (k_uptime) timestamp. Intended for offline analysis of hold-tap
+      timing, e.g. measuring tap/hold dwell times to tune tapping-term-ms.
+
+      Lines are emitted on a dedicated log module ("zmk_evlog") at info level,
+      independent of CONFIG_ZMK_LOG_LEVEL, so you can lower the global ZMK log
+      level to reduce unrelated noise while keeping these lines. View them over
+      USB by also enabling the zmk-usb-logging snippet (or CONFIG_ZMK_USB_LOGGING).
+
 if ZMK_USB_LOGGING || ZMK_RTT_LOGGING
 
 config LOG_BUFFER_SIZE
